@@ -1,7 +1,7 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
     <ion-title>
-      <app-cabecera [nombre2]="nombre2" [apellidos]="apellidos"></app-cabecera>
+      <app-cabecera [nombre2]="nombre2" [apellidos]="apellidos" (propagar)="procesarMensaje($event)"></app-cabecera>
       <app-cabecerastandalone></app-cabecerastandalone>
     </ion-title>
   </ion-toolbar>
@@ -15,7 +15,9 @@
   </ion-header>
 
   <div id="container">
-    <app-saluda *ngFor="let usuario of usuarios" [nombre]="usuario.nombre"></app-saluda>
+    <h1>{{mensaje}}</h1>
+    <app-saluda *ngFor="let usuario of usuarios" [nombre]="usuario.nombre"
+      (propagar)="procesarPropagar($event)"></app-saluda>
     <app-saluda [nombre]="nombre"></app-saluda>
   </div>
 </ion-content>

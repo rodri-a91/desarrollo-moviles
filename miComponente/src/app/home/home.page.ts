@@ -17,6 +17,17 @@ export class HomePage {
   nombre2: string = "Rodrigo"
   apellidos: string = "Aliende"
 
+  mensaje: string = ""
+
+  procesarPropagar(evento: string) {
+    alert("Hola, lo que has tecleado en el componente hijo es: " + evento)
+  }
+
+  procesarMensaje(evento: string) {
+    this.mensaje = evento
+
+  }
+
   constructor() { }
 
 }

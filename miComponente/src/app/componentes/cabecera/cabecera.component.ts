@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, Output, OnInit, EventEmitter } from '@angular/core';
 
 @Component({
   selector: 'app-cabecera',
@@ -6,13 +6,19 @@ import { Component, Input, OnInit } from '@angular/core';
   styleUrls: ['./cabecera.component.scss'],
   standalone: false,
 })
-export class CabeceraComponent  implements OnInit {
+export class CabeceraComponent implements OnInit {
 
   @Input('nombre2') nombre2: string | undefined
   @Input('apellidos') apellidos: string | undefined
+  @Output() propagar = new EventEmitter<string>()
+
+  mensaje: string = ""
+  onPropagar() {
+    this.propagar.emit(this.mensaje)
+  }
 
   constructor() { }
 
-  ngOnInit() {}
+  ngOnInit() { }
 
 }

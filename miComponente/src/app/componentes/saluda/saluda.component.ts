@@ -1,4 +1,4 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 
 @Component({
   selector: 'app-saluda',
@@ -8,15 +8,25 @@ import { Component, OnInit, Input } from '@angular/core';
 })
 export class SaludaComponent implements OnInit {
   texto: string = ""
-  
+
   @Input('nombre') nombre: string | undefined
+
+  @Output() propagar = new EventEmitter<string>()
+
+  propagarhold: string = "Propagar"
+  mensaje: string = ""
+
+  onPropagar() {
+    this.propagar.emit(this.mensaje)
+  }
 
   constructor() {
   }
-  
+
   ngOnInit() {
-    
+
     this.texto = "Hola, " + this.nombre
+
   }
 
 }
