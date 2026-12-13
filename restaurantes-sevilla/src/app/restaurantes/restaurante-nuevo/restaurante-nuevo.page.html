@@ -1,0 +1,90 @@
+<!-- eslint-disable @angular-eslint/template/prefer-control-flow -->
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/restaurantes"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{titulo}}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-row>
+    <ion-col>
+      <ion-card>
+        <ion-card-content>
+          <h2>{{tituloDatos}}</h2>
+          <p>{{textoObligatorios}}</p>
+
+          <!-- No sabía si podía poner los nombres de los campos (Nombre, Dirección...) como texto fijo en un <p>,
+               así que los he puesto como placeholder, igual que en place-add -->
+          <ion-input placeholder="Nombre *" type="text" [(ngModel)]="nombre"></ion-input>
+          <ion-input placeholder="Dirección *" type="text" [(ngModel)]="direccion"></ion-input>
+          <ion-input placeholder="Teléfono *" type="tel" [(ngModel)]="telefono"></ion-input>
+          <ion-input placeholder="Descripción *" type="text" [(ngModel)]="descripcion"></ion-input>
+          <ion-input placeholder="URL de la foto *" type="text" [(ngModel)]="imagenURL"></ion-input>
+
+          <p>{{tituloTenedores}}</p>
+          <div class="ion-text-center">
+            <ion-button color="secondary" *ngFor="let n of opcionesTenedores" (click)="seleccionarTenedores(n)">
+              {{n}}
+            </ion-button>
+            <p>
+              <app-tenedores [cantidad]="tenedores"></app-tenedores>
+            </p>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </ion-col>
+  </ion-row>
+
+  <ion-row>
+    <ion-col>
+      <ion-card>
+        <ion-card-content>
+          <h2>{{tituloCarta}}</h2>
+          <p>{{textoCarta}}</p>
+
+          <ion-row>
+            <ion-col>
+              <ion-input placeholder="Nuevo entrante" type="text" #entrante></ion-input>
+            </ion-col>
+            <ion-col>
+              <ion-button color="primary" (click)="anadirPlato('entrantes', entrante)">Añadir</ion-button>
+            </ion-col>
+          </ion-row>
+          <app-seccion-carta [titulo]="tituloEntrantes" icono="leaf-outline" [platos]="entrantes"></app-seccion-carta>
+
+          <ion-row>
+            <ion-col>
+              <ion-input placeholder="Nuevo plato principal" type="text" #principal></ion-input>
+            </ion-col>
+            <ion-col>
+              <ion-button color="primary" (click)="anadirPlato('principales', principal)">Añadir</ion-button>
+            </ion-col>
+          </ion-row>
+          <app-seccion-carta [titulo]="tituloPrincipales" icono="restaurant-outline" [platos]="principales"></app-seccion-carta>
+
+          <ion-row>
+            <ion-col>
+              <ion-input placeholder="Nuevo postre" type="text" #postre></ion-input>
+            </ion-col>
+            <ion-col>
+              <ion-button color="primary" (click)="anadirPlato('postres', postre)">Añadir</ion-button>
+            </ion-col>
+          </ion-row>
+          <app-seccion-carta [titulo]="tituloPostres" icono="ice-cream-outline" [platos]="postres"></app-seccion-carta>
+        </ion-card-content>
+      </ion-card>
+    </ion-col>
+  </ion-row>
+
+  <ion-row>
+    <ion-col class="ion-text-center">
+      <ion-button color="secondary" (click)="guardarRestaurante()">
+        <ion-icon name="save-outline" slot="start"></ion-icon>
+        Guardar restaurante
+      </ion-button>
+    </ion-col>
+  </ion-row>
+</ion-content>

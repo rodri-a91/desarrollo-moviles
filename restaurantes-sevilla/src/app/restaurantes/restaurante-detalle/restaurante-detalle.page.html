@@ -1,0 +1,111 @@
+<!-- eslint-disable @angular-eslint/template/prefer-control-flow -->
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/restaurantes"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{titulo}}</ion-title>
+    <ion-buttons slot="end" *ngIf="restaurante">
+      <ion-button color="danger" (click)="eliminarRestaurante()">
+        <ion-icon name="trash-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-grid *ngIf="restaurante; else noEncontrado">
+    <ion-row>
+      <ion-col>
+        <ion-img [src]="restaurante.imagenURL" style="width: 100%; height: 450px;"></ion-img>
+      </ion-col>
+    </ion-row>
+
+    <ion-row>
+      <ion-col class="ion-text-center">
+        <h1 class="nombre">{{restaurante.nombre}}</h1>
+        <app-tenedores [cantidad]="restaurante.tenedores"></app-tenedores>
+      </ion-col>
+    </ion-row>
+
+    <ion-row>
+      <ion-col>
+        <ion-card>
+          <ion-list>
+            <ion-item>
+              <ion-icon name="location-outline" slot="start" color="primary"></ion-icon>
+              <ion-label>
+                <p>Dirección</p>
+                <h3>{{restaurante.direccion}}</h3>
+              </ion-label>
+            </ion-item>
+            <ion-item>
+              <ion-icon name="call-outline" slot="start" color="primary"></ion-icon>
+              <ion-label>
+                <p>Teléfono</p>
+                <h3>{{restaurante.telefono}}</h3>
+              </ion-label>
+            </ion-item>
+            <ion-item>
+              <ion-icon name="restaurant-outline" slot="start" color="primary"></ion-icon>
+              <ion-label>
+                <p>Categoría</p>
+                <h3>{{restaurante.tenedores}} tenedores</h3>
+              </ion-label>
+            </ion-item>
+          </ion-list>
+          <ion-row>
+            <ion-col class="ion-text-center">
+              <a [href]="'tel:' + restaurante.telefono">
+                <ion-button color="success">
+                  <ion-icon name="call" slot="start"></ion-icon>
+                  Llamar
+                </ion-button>
+              </a>
+            </ion-col>
+            <ion-col class="ion-text-center">
+              <a [href]="'https://www.google.com/maps/search/?api=1&query=' + restaurante.direccion" target="_blank">
+                <ion-button color="tertiary">
+                  <ion-icon name="map" slot="start"></ion-icon>
+                  Ver en el mapa
+                </ion-button>
+              </a>
+            </ion-col>
+          </ion-row>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+
+    <ion-row>
+      <ion-col>
+        <ion-card>
+          <ion-card-content>
+            <h2>{{tituloDescripcion}}</h2>
+            <p>{{restaurante.descripcion}}</p>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+
+    <ion-row>
+      <ion-col>
+        <ion-card>
+          <ion-card-content>
+            <h2>{{tituloCarta}}</h2>
+            <app-seccion-carta [titulo]="tituloEntrantes" icono="leaf-outline" [platos]="restaurante.entrantes"></app-seccion-carta>
+            <app-seccion-carta [titulo]="tituloPrincipales" icono="restaurant-outline" [platos]="restaurante.principales"></app-seccion-carta>
+            <app-seccion-carta [titulo]="tituloPostres" icono="ice-cream-outline" [platos]="restaurante.postres"></app-seccion-carta>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <ng-template #noEncontrado>
+    <div class="ion-text-center">
+      <h2>{{tituloNoEncontrado}}</h2>
+      <p>Puede que se haya eliminado.</p>
+      <ion-button color="primary" (click)="volverAlListado()">Volver al listado</ion-button>
+    </div>
+  </ng-template>
+</ion-content>

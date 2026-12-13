@@ -1,0 +1,13 @@
+<!-- eslint-disable @angular-eslint/template/prefer-control-flow -->
+<h3>
+  <ion-icon [name]="icono"></ion-icon>
+  {{titulo}}
+</h3>
+<ion-list *ngIf="platos.length > 0; else sinPlatos">
+  <ion-item *ngFor="let plato of platos">
+    {{plato}}
+  </ion-item>
+</ion-list>
+<ng-template #sinPlatos>
+  <p>No hay platos en esta categoría</p>
+</ng-template>

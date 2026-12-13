@@ -1,0 +1,7 @@
+<!-- eslint-disable @angular-eslint/template/prefer-control-flow -->
+<span>
+  <span *ngFor="let posicion of posiciones">
+    <ion-icon *ngIf="posicion <= cantidad" name="restaurant" class="lleno"></ion-icon>
+    <ion-icon *ngIf="posicion > cantidad" name="restaurant-outline"></ion-icon>
+  </span>
+</span>

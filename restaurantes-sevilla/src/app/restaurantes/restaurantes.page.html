@@ -1,0 +1,58 @@
+<!-- eslint-disable @angular-eslint/template/prefer-control-flow -->
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>{{titulo}}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div>
+    <p class="ion-text-center">{{tituloFiltro}}</p>
+    <div class="ion-text-center">
+      <ion-button color="medium" (click)="filtrar(0)">Todos</ion-button>
+      <ion-button color="secondary" *ngFor="let n of opcionesTenedores" (click)="filtrar(n)">
+        {{n}} <ion-icon name="restaurant"></ion-icon>
+      </ion-button>
+    </div>
+    <p class="ion-text-center" *ngIf="filtroTenedores === 0">Mostrando todos los restaurantes</p>
+    <p class="ion-text-center" *ngIf="filtroTenedores !== 0">Mostrando restaurantes de {{filtroTenedores}} tenedores</p>
+  </div>
+
+  <ion-list *ngIf="restaurantes().length > 0; else sinRestaurantes">
+    <ion-card *ngFor="let restaurante of restaurantes()">
+      <ion-img [src]="restaurante.imagenURL" [routerLink]="['/restaurantes', restaurante.id]" style="width: 100%; height: 300px;"></ion-img>
+      <ion-card-content>
+        <h1 class="nombre">{{restaurante.nombre}}</h1>
+        <app-tenedores [cantidad]="restaurante.tenedores"></app-tenedores>
+        <p>
+          <ion-icon name="call-outline"></ion-icon>
+          {{restaurante.telefono}}
+        </p>
+      </ion-card-content>
+      <ion-row>
+        <ion-col class="ion-text-center">
+          <ion-button color="primary" [routerLink]="['/restaurantes', restaurante.id]">
+            <ion-icon name="eye-outline" slot="start"></ion-icon>
+            Ver detalle
+          </ion-button>
+        </ion-col>
+        <ion-col class="ion-text-center">
+          <ion-button color="danger" (click)="eliminarRestaurante(restaurante)">
+            <ion-icon name="trash-outline" slot="start"></ion-icon>
+            Eliminar
+          </ion-button>
+        </ion-col>
+      </ion-row>
+    </ion-card>
+  </ion-list>
+
+  <ng-template #sinRestaurantes>
+    <p class="ion-text-center">No hay restaurantes que mostrar</p>
+  </ng-template>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button color="secondary" (click)="nuevoRestaurante()">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

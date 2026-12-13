@@ -1,0 +1,7 @@
+{
+  "name": "restaurantes-sevilla",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
